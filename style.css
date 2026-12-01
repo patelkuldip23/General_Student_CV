@@ -1,0 +1,472 @@
+
+/* =====================================
+   PROFESSIONAL CV BUILDER
+   Responsive styling
+===================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f5f9;
+    color: #243247;
+    line-height: 1.6;
+}
+
+.site-header {
+    background: #192e50;
+    color: white;
+    padding: 25px 5%;
+    text-align: center;
+}
+
+.site-header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.site-header p {
+    color: #dce6f2;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.builder-section,
+.content-section,
+.cv-preview-section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(20, 40, 70, 0.08);
+}
+
+h2 {
+    color: #192e50;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+h3 {
+    color: #087f8c;
+    margin: 18px 0 12px;
+}
+
+.builder-section > p {
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    min-width: 0;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bdc9d9;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #243247;
+    background: white;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #27b9a6;
+    border-color: #087f8c;
+}
+
+textarea {
+    resize: vertical;
+}
+
+small {
+    display: block;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.entry-card {
+    padding: 18px;
+    background: #f5f8fc;
+    border-left: 4px solid #27b9a6;
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 25px 0;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.primary-btn {
+    background: #087f8c;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #066773;
+}
+
+.secondary-btn {
+    background: #e5f3f3;
+    color: #087f8c;
+    margin-bottom: 12px;
+}
+
+.secondary-btn:hover {
+    background: #d0ebea;
+}
+
+.consent-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+}
+
+.consent-label input {
+    width: auto;
+}
+
+.photo-preview {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin-top: 12px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #27b9a6;
+}
+
+#builderFeedback,
+#formFeedback {
+    margin-top: 15px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    color: #c62828;
+}
+
+.success {
+    color: #087f8c;
+}
+
+/* Generated CV */
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.preview-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.generated-cv {
+    background: white;
+    border: 1px solid #dbe3ed;
+    padding: 40px;
+    min-height: 500px;
+    color: #25364d;
+}
+
+.cv-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 3px solid #27b9a6;
+}
+
+.cv-top h1 {
+    color: #192e50;
+    font-size: 30px;
+    overflow-wrap: anywhere;
+}
+
+.cv-top h3 {
+    margin: 5px 0;
+}
+
+#previewContact {
+    color: #52657d;
+    overflow-wrap: anywhere;
+}
+
+#previewPhoto {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #27b9a6;
+    flex-shrink: 0;
+}
+
+.cv-section {
+    margin-top: 25px;
+    break-inside: avoid;
+}
+
+.cv-section h2 {
+    font-size: 19px;
+    border-bottom: 2px solid #27b9a6;
+    padding-bottom: 7px;
+    margin-bottom: 12px;
+}
+
+.cv-section p {
+    overflow-wrap: anywhere;
+}
+
+.cv-entry {
+    margin-bottom: 16px;
+    break-inside: avoid;
+}
+
+.cv-entry h3 {
+    margin: 0 0 4px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    margin-top: 12px;
+}
+
+.skill-list li {
+    background: #e6f3f4;
+    color: #087f8c;
+    padding: 7px 13px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* API Section */
+
+.quote-card {
+    margin-top: 20px;
+    padding: 25px;
+    background: #f5f8fc;
+    border-left: 5px solid #27b9a6;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(20, 40, 70, 0.06);
+}
+
+#quoteText {
+    font-size: 19px;
+    font-weight: bold;
+    font-style: italic;
+    color: #192e50;
+    margin-bottom: 12px;
+}
+
+#quoteAuthor {
+    text-align: right;
+    color: #087f8c;
+    font-weight: bold;
+}
+
+#quoteStatus {
+    color: #64748b;
+    margin: 12px 0;
+}
+
+.api-credit {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+a {
+    color: #087f8c;
+}
+
+footer {
+    background: #192e50;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+
+    .container {
+        padding: 0 12px;
+        margin: 18px auto;
+    }
+
+    .builder-section,
+    .content-section,
+    .cv-preview-section {
+        padding: 20px 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .site-header h1 {
+        font-size: 24px;
+    }
+
+    .preview-heading {
+        align-items: flex-start;
+    }
+
+    .preview-actions {
+        width: 100%;
+    }
+
+    .preview-actions button {
+        flex: 1;
+    }
+
+    .generated-cv {
+        padding: 20px 15px;
+    }
+
+    .cv-top {
+        align-items: flex-start;
+    }
+
+    .cv-top h1 {
+        font-size: 23px;
+    }
+
+    #previewPhoto {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* PDF / Print Settings */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .site-header,
+    #builder,
+    #daily-inspiration,
+    #contact,
+    footer,
+    .preview-heading,
+    .no-print {
+        display: none !important;
+    }
+
+    .container {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .cv-preview-section {
+        display: block !important;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border: none;
+    }
+
+    .generated-cv {
+        border: none;
+        padding: 0;
+        min-height: 0;
+        font-size: 11px;
+    }
+
+    .cv-top h1 {
+        font-size: 24px;
+    }
+
+    .cv-section {
+        margin-top: 16px;
+    }
+
+    .cv-section h2 {
+        font-size: 15px;
+    }
+
+    .cv-entry {
+        margin-bottom: 10px;
+    }
+
+    .skill-list li {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}

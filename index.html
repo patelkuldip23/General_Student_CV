@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create and download a professional CV using our online CV Builder.">
+    <title>Professional CV Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <h1>Professional CV Builder</h1>
+    <p>Create your professional CV in minutes</p>
+</header>
+
+<main class="container">
+
+    <!-- CV BUILDER -->
+    <section class="builder-section" id="builder">
+        <h2>Create Your CV</h2>
+        <p>Enter your information below to generate your professional CV.</p>
+
+        <form id="cvForm">
+
+            <h3>1. Personal Information</h3>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" maxlength="60" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobTitle">Professional Title *</label>
+                    <input type="text" id="jobTitle" maxlength="80" required
+                           placeholder="e.g. Marketing Student">
+                </div>
+
+                <div class="form-group">
+                    <label for="cvEmail">Email Address *</label>
+                    <input type="email" id="cvEmail" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" maxlength="20">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" maxlength="100"
+                           placeholder="City, Country">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="summary">Professional Summary *</label>
+                    <textarea id="summary" rows="4" maxlength="600"
+                              required placeholder="Write a short introduction about yourself"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="photo">Profile Photograph</label>
+                    <input type="file" id="photo" accept="image/png,image/jpeg,image/webp">
+                    <small>Upload a JPG, PNG or WebP image (maximum 2 MB).</small>
+                    <img id="photoPreview" class="photo-preview"
+                         alt="Selected profile photograph" hidden>
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>2. Education</h3>
+
+            <div id="educationContainer">
+                <div class="entry-card education-entry">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Qualification *</label>
+                            <input type="text" class="edu-degree" maxlength="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Institution *</label>
+                            <input type="text" class="edu-school" maxlength="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Start Year</label>
+                            <input type="text" class="edu-start" maxlength="10"
+                                   placeholder="2023">
+                        </div>
+                        <div class="form-group">
+                            <label>End Year</label>
+                            <input type="text" class="edu-end" maxlength="20"
+                                   placeholder="2026 or Present">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="secondary-btn" id="addEducation">
+                + Add Another Education
+            </button>
+
+            <hr>
+
+            <h3>3. Work Experience</h3>
+
+            <div id="experienceContainer">
+                <div class="entry-card experience-entry">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Job Title</label>
+                            <input type="text" class="exp-job" maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Company Name</label>
+                            <input type="text" class="exp-company" maxlength="120">
+                        </div>
+                        <div class="form-group">
+                            <label>Duration</label>
+                            <input type="text" class="exp-duration" maxlength="50"
+                                   placeholder="June 2024 - August 2024">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Responsibilities</label>
+                            <textarea class="exp-description" rows="3" maxlength="500"
+                                      placeholder="Describe your work and responsibilities"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="secondary-btn" id="addExperience">
+                + Add Another Experience
+            </button>
+
+            <hr>
+
+            <h3>4. Skills and Expertise</h3>
+
+            <div class="form-group">
+                <label for="skillsInput">Enter your skills *</label>
+                <textarea id="skillsInput" rows="3" maxlength="500" required
+                          placeholder="Example: Communication, HTML, Data Analysis, Teamwork"></textarea>
+                <small>Separate each skill using a comma.</small>
+            </div>
+
+            <hr>
+
+            <div class="form-group">
+                <label class="consent-label">
+                    <input type="checkbox" id="privacyConsent" required>
+                    I confirm that the information provided is correct.
+                </label>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Generate My CV
+            </button>
+
+            <p id="builderFeedback" role="status" aria-live="polite"></p>
+
+        </form>
+    </section>
+
+    <!-- GENERATED CV -->
+    <section id="cvPreviewSection" class="cv-preview-section" hidden>
+
+        <div class="preview-heading">
+            <h2>Your Professional CV</h2>
+            <div class="preview-actions">
+                <button type="button" id="editCV" class="secondary-btn">
+                    Edit Information
+                </button>
+                <button type="button" id="downloadCV" class="primary-btn">
+                    Download / Print PDF
+                </button>
+            </div>
+        </div>
+
+        <div id="generatedCV" class="generated-cv">
+
+            <div class="cv-top">
+                <div>
+                    <h1 id="previewName"></h1>
+                    <h3 id="previewJobTitle"></h3>
+                    <p id="previewContact"></p>
+                </div>
+                <img id="previewPhoto" alt="Profile photograph" hidden>
+            </div>
+
+            <section class="cv-section">
+                <h2>Professional Summary</h2>
+                <p id="previewSummary"></p>
+            </section>
+
+            <section class="cv-section">
+                <h2>Education</h2>
+                <div id="previewEducation"></div>
+            </section>
+
+            <section class="cv-section">
+                <h2>Work Experience</h2>
+                <div id="previewExperience"></div>
+            </section>
+
+            <section class="cv-section">
+                <h2>Skills</h2>
+                <button type="button" id="togglePreviewSkills"
+                        class="secondary-btn no-print">
+                    Hide Skills
+                </button>
+                <ul id="previewSkills" class="skill-list"></ul>
+            </section>
+
+        </div>
+    </section>
+
+    <!-- TASK 7: PUBLIC API -->
+    <section id="daily-inspiration" class="content-section">
+        <h2>Daily Inspiration</h2>
+        <p>Discover an inspirational quote to support continuous learning.</p>
+
+        <div class="quote-card" aria-live="polite">
+            <p id="quoteText">Loading an inspirational quote...</p>
+            <p id="quoteAuthor"></p>
+            <p id="quoteStatus" role="status"></p>
+            <button type="button" id="newQuoteButton" class="primary-btn">
+                Get Another Quote
+            </button>
+        </div>
+
+        <p class="api-credit">
+            Quote data provided by
+            <a href="https://dummyjson.com/docs/quotes"
+               target="_blank" rel="noopener noreferrer">DummyJSON API</a>
+        </p>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="contact" class="content-section">
+        <h2>Contact Me</h2>
+
+        <form id="contactForm" novalidate>
+            <div class="form-group">
+                <label for="contactName">Full Name</label>
+                <input type="text" id="contactName" maxlength="60" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contactEmail">Email Address</label>
+                <input type="email" id="contactEmail" maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contactSubject">Subject</label>
+                <input type="text" id="contactSubject" maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contactMessage">Your Message</label>
+                <textarea id="contactMessage" rows="4" maxlength="1000"
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="primary-btn">Send Message</button>
+            <p id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Professional CV Builder. All Rights Reserved.</p>
+    <p>Create your own professional CV easily.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
